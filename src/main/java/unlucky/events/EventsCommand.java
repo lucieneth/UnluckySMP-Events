@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -24,7 +25,7 @@ public final class EventsCommand {
 					return 1;
 				})
 				.then(Commands.literal("reload")
-						.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+						.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 						.executes(ctx -> {
 							UnluckyEvents.CONFIG = EventsConfig.load();
 							EventManager.refresh(ctx.getSource().getServer());
@@ -40,7 +41,7 @@ public final class EventsCommand {
 	/** /unluckyevents <enable|disable|auto> <event>, with one literal per event for tab completion. */
 	private static LiteralArgumentBuilder<CommandSourceStack> modeCommand(String name, EventsConfig.Mode mode) {
 		LiteralArgumentBuilder<CommandSourceStack> builder = Commands.literal(name)
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 		for (SeasonalEvent event : SeasonalEvent.values()) {
 			builder.then(Commands.literal(event.id).executes(ctx -> setMode(ctx.getSource(), event, mode)));
 		}
